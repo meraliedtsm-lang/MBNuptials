@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>RSVP — Brillmont & Meralie</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+   --bg:#f5f5dc;
+   --text:#222;
+   --muted:#6b6b6b;
+   --brand:#a68a64;
+   --brand-2:#8c7b6b;
+   --card:#ffffffee;
+   --ring:#a68a6444;
+}
+* { box-sizing: border-box; }
+body{
+   margin:0;
+   font-family:Inter, sans-serif;
+   color:var(--text);
+   background:var(--bg);
+   line-height:1.6;
+}
+header{
+   position:sticky; top:0; z-index:100;
+   backdrop-filter: blur(8px);
+   background:#fdfdfdbb;
+   border-bottom:1px solid #00000010;
+}
+.nav{
+   max-width:1100px; margin:0 auto; padding:10px 20px;
+   display:flex; align-items:center; justify-content:space-between;
+}
+.brand a{ font-family:"Playfair Display", serif; font-weight:700; text-decoration:none; color:inherit; }
+nav a{ text-decoration:none; color:var(--text); margin-left:18px; font-weight:500; }
+nav a:hover{ color:var(--brand); }
+section{ padding:64px 20px; }
+.shell{ max-width:1100px; margin:auto; }
+h2{ font-family:"Playfair Display", serif; font-size:32px; margin-bottom:18px; }
+.card{
+   background:var(--card); padding:22px; border-radius:16px;
+   border:1px solid #0000001a;
+}
+.btn{
+   border:1px solid var(--brand); color:#fff; background:var(--brand);
+   padding:12px 18px; border-radius:10px; text-decoration:none; font-weight:600;
+}
+.btn.secondary{ background:transparent; color:var(--brand); }
+.message{margin-top:15px; font-weight:600;}
+.success{color:green;}
+.error{color:red;}
+footer{ padding:40px 20px 80px; text-align:center; color:var(--muted); }
+</style>
+</head>
+<body>
+<header>
+<div class="nav">
+<div class="brand"><a href="index.html">Brillmont &amp; Meralie</a></div>
+<nav>
+<a href="index.html">Home</a>
+<a href="wedding.html">Wedding</a>
+<a href="rsvp.html">RSVP</a>
+<a href="entourage.html">Entourage</a>
+<a href="venue.html">Venue</a>
+<a href="wear.html">What to Wear</a>
+</nav>
+</div>
+</header>
+<section id="rsvp" class="shell">
+<h2>RSVP</h2>
+<div class="card">
+<form id="rsvpForm">
+<p><label>Your Name<br><input id="guestName" required></label></p>
+<p><label>Email<br><input id="guestEmail" type="email" required></label></p>
+<p><label>Attendance<br>
+<select id="attendance" required>
+<option value="">Select…</option>
+<option>Happily Accepts</option>
+<option>Regretfully Declines</option>
+</select></label></p>
+<p><button class="btn" type="submit">Send RSVP</button></p>
+</form>
+<div id="response" class="message"></div>
+</div>
+</section>
+<footer>
+Made with love by Brillmont &amp; Meralie • #BrillmontAndMeralieNuptials
+</footer>
+<script>
+// ✅ Guest list
+const guestList = [
+"Brillmont Tampus",
+"Meralie Dutosme",
+"Mercy Dutosme",
+"Alex Dutosme",
+"Micah Marie Dutosme",
+"April Dutosme",
+"Earl Anthony Dutosme",
+"Brylle Glenn Garces",
+"Jessica Dolaota",
+"Jhan Eric Avenido",
+"Joseph Lhee Villariasa",
+"Emily Villariasa",
+"Armando Villariasa",
+"Vanessa Mae Orande",
+"Kenkem Orande",
+"Joshua Torilla",
+"Eva Torilla",
+"Ernesto Torilla",
+"Narciso Torilla",
+"Letty Torilla",
+"Gemma Jayme",
+"Rogelio Jayme Sr.",
+"Angelie Jayme",
+"Nicole Christiana Fernandes",
+"Chloe Christiana Fernandes",
+"David Miles Jayme",
+"Winston Jayme",
+"Mayee Jayme",
+"Precious Zane Jayme",
+"Lita Dutosme",
+"Glen Dutosme",
+"Tita Dalumpines",
+"Edgar Dalumpines",
+"Canse Comeros",
+"Comeros",
+"Leo Dutosme",
+"Shirley Dutosme",
+"Princess Derrielle Roldan",
+"Clive Vincent Ortiz",
+"Rheajane Lobo",
+"Jocelyn Adag",
+"Elizabeth Buntol",
+"Nene Parrotina",
+"Akiko Nogra",
+"Teofanes Comelang",
+"Ma. Lirio Lladas",
+"Marie Lyn Dumasig"
+];
+document.getElementById("rsvpForm").addEventListener("submit", function(e){
+e.preventDefault();
+const name = document.getElementById("guestName").value.trim();
+const email = document.getElementById("guestEmail").value.trim();
+const attendance = document.getElementById("attendance").value;
+const response = document.getElementById("response");
+if (guestList.includes(name)) {
+   // ✅ Save to Google Apps Script Web App
+   fetch("https://script.google.com/macros/s/AKfycbxhQn_UFpgdZGSYlo3jDH4cMCvSeJ-F9wxaZWoUd_F45HQKl20fEztQrZNcN8M-GYBy/exec", {
+     method: "POST",
+     mode: "no-cors",
+     headers: { "Content-Type": "application/json" },
+     body: JSON.stringify({ name, email, attendance })
+   });
+   response.textContent = `Thank you, ${name}! Your RSVP has been recorded.`;
+   response.className = "message success";
+} else {
+   response.textContent = `Sorry, ${name}, you are not on the guest list.`;
+   response.className = "message error";
+}
+});
+</script>
+</body>
+</html>
